@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="frontend/img/logoTitle.png" alt="Logo do Sistema de Projetos" width="400" height="400">
+</p>
+
 # Sistema de Projetos
 
-Projeto acadêmico desenvolvido durante o curso de **Análise e Desenvolvimento de Sistemas da FATEC**, com base nos conteúdos, exemplos e atividades apresentados pelo professor.
+Projeto acadêmico desenvolvido durante o curso de **Análise e Desenvolvimento de Sistemas da FATEC**, com base nos conteúdos, exemplos e atividades apresentados pelo professor. 
 
 O sistema tem como objetivo aplicar conceitos de programação Java, orientação a objetos, persistência de dados, desenvolvimento de APIs REST, autenticação de usuários e integração entre diferentes interfaces.
 
@@ -83,6 +87,8 @@ SistemaProjetos/
 └── frontend/
     ├── css/
     │   └── style.css
+    ├── img/
+    │   └── logoTitle.gif
     ├── js/
     │   └── script.js
     └── projetos.html
@@ -158,4 +164,45 @@ O desenvolvimento também permite praticar a organização do código em diferen
 
 ---
 
-**Observação:** Este projeto possui finalidade educacional e foi desenvolvido com base nas orientações, nos exemplos e nos materiais disponibilizados pelo professor durante as aulas, com personalizações realizadas ao longo do desenvolvimento.
+<p align="center"><img src="frontend/img/Asset-2.webp" alt="Logo do Sistema de Projetos" width="128" height="128"></p>
+
+## 🤝 Colaboradores
+
+Agradecemos às seguintes pessoas que contribuíram para este projeto:
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/1lucasmaglio" title="Sobre">
+        <img src="https://avatars.githubusercontent.com/u/266368513?v=4" width="100px;"   alt="Foto do Lucas Maglio no GitHub"/><br>
+        <sub>
+          <b>Lucas Maglio</b>
+        </sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/YannEscobar" title="Sobre">
+        <img src="https://avatars.githubusercontent.com/u/240530528?v=4" width="100px;" alt="Foto do Yann no GitHub"/><br>
+        <sub>
+          <b>Yann Escobar</b>
+        </sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/ThiagoALM626" title="Sobre">
+        <img src="https://avatars.githubusercontent.com/u/288315951?v=4" width="100px;"   alt="Foto do Thiago Santos no GitHub"/><br>
+        <sub>
+          <b>Thiago Santos</b>
+        </sub>
+      </a>
+    </td>
+        <td align="center">
+      <a href="https://github.com/thiagobasilio887-sys" title="Sobre">
+        <img src="https://avatars.githubusercontent.com/u/288312813?v=4" width="100px;" alt="Foto do Thiago Basilio no GitHub"/><br>
+        <sub>
+          <b>Thiago Basilio</b>
+        </sub>
+      </a>
+    </td>
+  </tr>
+</table>
