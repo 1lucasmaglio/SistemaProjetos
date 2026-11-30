@@ -1,3 +1,7 @@
 id;nome;email;senhaHash
 1;admin;admin@projetos.com;$2a$10$B3iryhdAJMGqXSOIdXVpBeBePBY7cD51IqYg9SIPDgvxtRRiLJm0W
 2;Olivia Rodrigo;oliviarodrigo@gmail.com;$2a$10$9NndDmlZaCDyKyAvWhoUDezFHd6PiCmOcWwC96y8GTNV38vv9l9bq
+3;Thiago;thiagoalmeida@gmail.com;$2a$10$uxNcDFz4r0rffJr.OFRhYuIN4OL0dIjwc5NEDy28xEdz5dB93sEH.
+4;Thiago;thiagoteste@gmail.com;$2a$10$FVxNrz46LejdQKkyqrvKseH9AOaLtPAHwFw02DTrD/8uCrqglquAa
+5;Thiago;thiagolouco@gmail.com;$2a$10$LmLxk.FpDJL0TFedpseyTu2u.JJ2iIGxW9DLP1VDbe.Sg0L9.NMpi
+6;Thiago;thiagolouco2@gmail.com;$2a$10$/8xTwi3YOFTFh6eE7lw3YOP8dhssMzF2ZSW8fEYfkNKVHf1f6O1RK

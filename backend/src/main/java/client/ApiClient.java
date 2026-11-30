@@ -17,248 +17,248 @@ import model.Projeto;
 
 public class ApiClient {
 
-        private final HttpClient client;
-        private final ObjectMapper mapper;
+    private final HttpClient client;
+    private final ObjectMapper mapper;
 
-        private String token;
-        private String nomeUsuario;
+    private String token;
+    private String nomeUsuario;
 
-        private final String baseUrl = "http://localhost:7070";
+    private final String baseUrl = "http://localhost:7070";
 
-        public ApiClient() {
+    public ApiClient() {
 
-                client = HttpClient.newHttpClient();
+        client = HttpClient.newHttpClient();
 
-                mapper = new ObjectMapper();
-                mapper.registerModule(new JavaTimeModule());
+        mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+    }
+
+    public void login(String email, char[] senha)
+            throws Exception {
+
+        Map<String, Object> dadosLogin = new HashMap<>();
+
+        dadosLogin.put("email", email);
+        dadosLogin.put("senha", senha);
+
+        String json = mapper.writeValueAsString(dadosLogin);
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(
+                        URI.create(
+                                baseUrl + "/api/login"))
+                .header(
+                        "Content-Type",
+                        "application/json")
+                .POST(
+                        HttpRequest.BodyPublishers
+                                .ofString(json))
+                .build();
+
+        HttpResponse<String> response = client.send(
+                request,
+                HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() != 200) {
+
+            throw new RuntimeException(
+                    "E-mail ou senha incorretos.");
         }
 
-        public void login(String email, char[] senha)
-                        throws Exception {
+        Map<String, Object> resposta = mapper.readValue(
+                response.body(),
+                new TypeReference<Map<String, Object>>() {
+                });
 
-                Map<String, Object> dadosLogin = new HashMap<>();
+        token = (String) resposta.get("token");
+        nomeUsuario = (String) resposta.get("nome");
+    }
 
-                dadosLogin.put("email", email);
-                dadosLogin.put("senha", senha);
+    public void cadastrarUsuario(
+            String nome,
+            String email,
+            char[] senha) throws Exception {
 
-                String json = mapper.writeValueAsString(dadosLogin);
+        Map<String, Object> dadosCadastro = new HashMap<>();
 
-                HttpRequest request = HttpRequest.newBuilder()
-                                .uri(
-                                                URI.create(
-                                                                baseUrl + "/api/login"))
-                                .header(
-                                                "Content-Type",
-                                                "application/json")
-                                .POST(
-                                                HttpRequest.BodyPublishers
-                                                                .ofString(json))
-                                .build();
+        dadosCadastro.put("nome", nome);
+        dadosCadastro.put("email", email);
+        dadosCadastro.put("senha", senha);
 
-                HttpResponse<String> response = client.send(
-                                request,
-                                HttpResponse.BodyHandlers.ofString());
+        String json = mapper.writeValueAsString(dadosCadastro);
 
-                if (response.statusCode() != 200) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(
+                        URI.create(
+                                baseUrl + "/api/cadastro"))
+                .header(
+                        "Content-Type",
+                        "application/json")
+                .POST(
+                        HttpRequest.BodyPublishers
+                                .ofString(json))
+                .build();
 
-                        throw new RuntimeException(
-                                        "E-mail ou senha incorretos.");
-                }
+        HttpResponse<String> response = client.send(
+                request,
+                HttpResponse.BodyHandlers.ofString());
 
-                Map<String, Object> resposta = mapper.readValue(
-                                response.body(),
-                                new TypeReference<Map<String, Object>>() {
-                                });
+        if (response.statusCode() != 201) {
 
-                token = (String) resposta.get("token");
-                nomeUsuario = (String) resposta.get("nome");
+            Map<String, Object> erro = mapper.readValue(
+                    response.body(),
+                    new TypeReference<Map<String, Object>>() {
+                    });
+
+            throw new RuntimeException(
+                    erro.get("erro").toString());
+        }
+    }
+
+    public List<Projeto> listarProjetos()
+            throws Exception {
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(
+                        URI.create(
+                                baseUrl + "/api/projetos"))
+                .header(
+                        "Authorization",
+                        "Bearer " + token)
+                .GET().build();
+
+        HttpResponse<String> response = client.send(
+                request,
+                HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() != 200) {
+
+            throw new RuntimeException(
+                    "Erro: " +
+                            response.statusCode());
         }
 
-        public void cadastrarUsuario(
-                        String nome,
-                        String email,
-                        char[] senha) throws Exception {
+        return mapper.readValue(
+                response.body(),
+                new TypeReference<List<Projeto>>() {
+                });
+    }
 
-                Map<String, Object> dadosCadastro = new HashMap<>();
+    public Projeto cadastrarProjeto(
+            Projeto projeto) throws Exception {
 
-                dadosCadastro.put("nome", nome);
-                dadosCadastro.put("email", email);
-                dadosCadastro.put("senha", senha);
+        String json = mapper.writeValueAsString(projeto);
 
-                String json = mapper.writeValueAsString(dadosCadastro);
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(
+                        URI.create(
+                                baseUrl + "/api/projetos"))
+                .header(
+                        "Content-Type",
+                        "application/json")
+                .header(
+                        "Authorization",
+                        "Bearer " + token)
+                .POST(
+                        HttpRequest.BodyPublishers
+                                .ofString(json))
+                .build();
 
-                HttpRequest request = HttpRequest.newBuilder()
-                                .uri(
-                                                URI.create(
-                                                                baseUrl + "/api/cadastro"))
-                                .header(
-                                                "Content-Type",
-                                                "application/json")
-                                .POST(
-                                                HttpRequest.BodyPublishers
-                                                                .ofString(json))
-                                .build();
+        HttpResponse<String> response = client.send(
+                request,
+                HttpResponse.BodyHandlers.ofString());
 
-                HttpResponse<String> response = client.send(
-                                request,
-                                HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 201) {
 
-                if (response.statusCode() != 201) {
+            Map<String, Object> erro = mapper.readValue(
+                    response.body(),
+                    new TypeReference<Map<String, Object>>() {
+                    });
 
-                        Map<String, Object> erro = mapper.readValue(
-                                        response.body(),
-                                        new TypeReference<Map<String, Object>>() {
-                                        });
-
-                        throw new RuntimeException(
-                                        erro.get("erro").toString());
-                }
+            throw new RuntimeException(
+                    erro.get("erro").toString());
         }
 
-        public List<Projeto> listarProjetos()
-                        throws Exception {
+        return mapper.readValue(
+                response.body(),
+                Projeto.class);
+    }
 
-                HttpRequest request = HttpRequest.newBuilder()
-                                .uri(
-                                                URI.create(
-                                                                baseUrl + "/api/projetos"))
-                                .header(
-                                                "Authorization",
-                                                "Bearer " + token)
-                                .GET().build();
+    public Projeto alterarProjeto(
+            int id,
+            Projeto projeto) throws Exception {
 
-                HttpResponse<String> response = client.send(
-                                request,
-                                HttpResponse.BodyHandlers.ofString());
+        String json = mapper.writeValueAsString(projeto);
 
-                if (response.statusCode() != 200) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(
+                        URI.create(
+                                baseUrl +
+                                        "/api/projetos/" +
+                                        id))
+                .header(
+                        "Content-Type",
+                        "application/json")
+                .header(
+                        "Authorization",
+                        "Bearer " + token)
+                .PUT(
+                        HttpRequest.BodyPublishers
+                                .ofString(json))
+                .build();
 
-                        throw new RuntimeException(
-                                        "Erro: " +
-                                                        response.statusCode());
-                }
+        HttpResponse<String> response = client.send(
+                request,
+                HttpResponse.BodyHandlers.ofString());
 
-                return mapper.readValue(
-                                response.body(),
-                                new TypeReference<List<Projeto>>() {
-                                });
+        if (response.statusCode() != 200) {
+
+            Map<String, Object> erro = mapper.readValue(
+                    response.body(),
+                    new TypeReference<Map<String, Object>>() {
+                    });
+
+            throw new RuntimeException(
+                    erro.get("erro").toString());
         }
 
-        public Projeto cadastrarProjeto(
-                        Projeto projeto) throws Exception {
+        return mapper.readValue(
+                response.body(),
+                Projeto.class);
+    }
 
-                String json = mapper.writeValueAsString(projeto);
+    public void excluirProjeto(int id)
+            throws Exception {
 
-                HttpRequest request = HttpRequest.newBuilder()
-                                .uri(
-                                                URI.create(
-                                                                baseUrl + "/api/projetos"))
-                                .header(
-                                                "Content-Type",
-                                                "application/json")
-                                .header(
-                                                "Authorization",
-                                                "Bearer " + token)
-                                .POST(
-                                                HttpRequest.BodyPublishers
-                                                                .ofString(json))
-                                .build();
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(
+                        URI.create(
+                                baseUrl +
+                                        "/api/projetos/" +
+                                        id))
+                .header(
+                        "Authorization",
+                        "Bearer " + token)
+                .DELETE()
+                .build();
 
-                HttpResponse<String> response = client.send(
-                                request,
-                                HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = client.send(
+                request,
+                HttpResponse.BodyHandlers.ofString());
 
-                if (response.statusCode() != 201) {
+        if (response.statusCode() != 204) {
 
-                        Map<String, Object> erro = mapper.readValue(
-                                        response.body(),
-                                        new TypeReference<Map<String, Object>>() {
-                                        });
-
-                        throw new RuntimeException(
-                                        erro.get("erro").toString());
-                }
-
-                return mapper.readValue(
-                                response.body(),
-                                Projeto.class);
+            throw new RuntimeException(
+                    "Erro ao excluir projeto: " +
+                            response.statusCode());
         }
+    }
 
-        public Projeto alterarProjeto(
-                        int id,
-                        Projeto projeto) throws Exception {
+    public void limparToken() {
+        token = null;
+    }
 
-                String json = mapper.writeValueAsString(projeto);
-
-                HttpRequest request = HttpRequest.newBuilder()
-                                .uri(
-                                                URI.create(
-                                                                baseUrl +
-                                                                                "/api/projetos/" +
-                                                                                id))
-                                .header(
-                                                "Content-Type",
-                                                "application/json")
-                                .header(
-                                                "Authorization",
-                                                "Bearer " + token)
-                                .PUT(
-                                                HttpRequest.BodyPublishers
-                                                                .ofString(json))
-                                .build();
-
-                HttpResponse<String> response = client.send(
-                                request,
-                                HttpResponse.BodyHandlers.ofString());
-
-                if (response.statusCode() != 200) {
-
-                        Map<String, Object> erro = mapper.readValue(
-                                        response.body(),
-                                        new TypeReference<Map<String, Object>>() {
-                                        });
-
-                        throw new RuntimeException(
-                                        erro.get("erro").toString());
-                }
-
-                return mapper.readValue(
-                                response.body(),
-                                Projeto.class);
-        }
-
-        public void excluirProjeto(int id)
-                        throws Exception {
-
-                HttpRequest request = HttpRequest.newBuilder()
-                                .uri(
-                                                URI.create(
-                                                                baseUrl +
-                                                                                "/api/projetos/" +
-                                                                                id))
-                                .header(
-                                                "Authorization",
-                                                "Bearer " + token)
-                                .DELETE()
-                                .build();
-
-                HttpResponse<String> response = client.send(
-                                request,
-                                HttpResponse.BodyHandlers.ofString());
-
-                if (response.statusCode() != 204) {
-
-                        throw new RuntimeException(
-                                        "Erro ao excluir projeto: " +
-                                                        response.statusCode());
-                }
-        }
-
-        public void limparToken() {
-                token = null;
-        }
-
-        public String getNomeUsuario() {
-                return nomeUsuario;
-        }
+    public String getNomeUsuario() {
+        return nomeUsuario;
+    }
 }

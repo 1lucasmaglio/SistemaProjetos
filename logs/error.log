@@ -84,3 +84,18 @@
 26/11/2026 17:25:37 - Erro ao alterar projeto 'GTA San Andreas' (ID: 5): O prazo não pode ser uma data passada.
 26/11/2026 17:27:32 - Erro ao alterar projeto 'Red Dead Redemption 2' (ID: 2): O prazo não pode ser uma data passada.
 26/11/2026 17:27:41 - Erro ao alterar projeto 'Red Dead Redemption 2' (ID: 2): O prazo não pode ser uma data passada.
+26/11/2026 22:46:55 - Erro ao cadastrar projeto 'Projeto teste': O prazo não pode ser uma data passada.
+26/11/2026 22:47:22 - Erro ao cadastrar projeto 'Projeto': O prazo não pode ser uma data passada.
+26/11/2026 22:49:58 - Erro ao cadastrar projeto 'Lu': O nome deve ter entre 3 e 100 caracteres.
+26/11/2026 22:50:07 - Erro ao cadastrar projeto 'Lucas': A descrição deve ter entre 10 e 500 caracteres.
+26/11/2026 22:50:12 - Erro ao cadastrar projeto 'Lucas': O prazo do projeto é obrigatório.
+26/11/2026 22:50:16 - Erro ao cadastrar projeto 'Lucas': O prazo não pode ser uma data passada.
+26/11/2026 23:42:38 - Erro ao cadastrar projeto 'Thiago projeto': O prazo não pode ser uma data passada.
+26/11/2026 23:44:19 - Erro ao cadastrar projeto 'thiago teste': O prazo não pode ser uma data passada.
+26/11/2026 23:45:51 - Erro ao cadastrar projeto 'Thiago projeto': O prazo não pode ser uma data passada.
+26/11/2026 23:47:40 - Erro ao cadastrar projeto 'Thiago': O prazo não pode ser uma data passada.
+26/11/2026 23:48:03 - Erro ao alterar projeto 'Thiago' (ID: 29): O prazo não pode ser uma data passada.
+26/11/2026 23:49:44 - Erro ao cadastrar projeto 'Lu': O nome deve ter entre 3 e 100 caracteres.
+26/11/2026 23:49:50 - Erro ao cadastrar projeto 'Lucas': A descrição deve ter entre 10 e 500 caracteres.
+26/11/2026 23:49:55 - Erro ao cadastrar projeto 'Lucas': O prazo do projeto é obrigatório.
+26/11/2026 23:49:59 - Erro ao cadastrar projeto 'Lucas': O prazo não pode ser uma data passada.

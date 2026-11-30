@@ -1,5 +1,4 @@
 id;usuarioId;nome;descricao;categoria;status;dataCriacao;prazo
-1;2;GTA 6;Desenvolvimento do próximo jogo principal da franquia Grand Theft Auto;Software;Em Desenvolvimento;2024-03-15;2027-06-18
 2;2;Red Dead Redemption 2;Criação de um jogo de aventura em mundo aberto;Mobile;Concluído;2022-06-20;2027-01-15
 3;2;GTA 6 Online;Planejamento do modo multiplayer do GTA 6;Mobile;Planejado;2026-09-15;2028-05-20
 4;2;Rockstar Games Launcher;Desenvolvimento de uma plataforma desktop para gerenciamento de jogos;Mobile;Concluído;2023-03-15;2027-02-20
@@ -24,3 +23,6 @@ id;usuarioId;nome;descricao;categoria;status;dataCriacao;prazo
 23;2;Rockstar Mobile;Desenvolvimento de ferramentas e experiências para dispositivos móveis;Mobile;Planejado;2026-11-15;2028-08-20
 24;2;GTA 6 - Sistema de Salvamento;Implementação do salvamento automático e manual;Software;Em Desenvolvimento;2025-02-15;2027-08-20
 25;2;GTA Vice City;Criação de um jogo de mundo aberto;Software;Concluído;2021-01-10;2027-10-26
+26;2;Projeto;Projeto teste;Web;Em Desenvolvimento;2026-11-26;2026-11-27
+27;2;Lucas;Lucas Projeto;Web;Planejado;2026-11-26;2026-11-26
+28;2;thiago teste;thiago teste 2;Web;Planejado;2026-11-26;2026-11-27
